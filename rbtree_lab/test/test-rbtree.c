@@ -358,7 +358,6 @@ void test_find_erase(rbtree *t, const key_t *arr, const size_t n)
   for (int i = 0; i < n; i++)
   {
     node_t *p = rbtree_find(t, arr[i]);
-    // printf("arr[%d] = %d\n", i, arr[i]);
     assert(p != NULL);
     assert(p->key == arr[i]);
     rbtree_erase(t, p);
@@ -412,6 +411,25 @@ void test_find_erase_rand(const size_t n, const unsigned int seed)
   delete_rbtree(t);
 }
 
+void my_test() {
+
+  // 1.빨간 리프 삭제(fixup x)
+  const key_t arr[] = {10, 5, 8, 34, 67, 23, 156, 24, 2, 12, 24, 36, 990, 25};
+  const size_t n = sizeof(arr) / sizeof(arr[0]);
+  rbtree *t = new_rbtree();
+  node_t *p = NULL;
+  for (int i = 0; i < n; i++)
+  {
+    rbtree_insert(t, arr[i]);
+  }
+  p = rbtree_find(t, 5);
+  rbtree_erase(t, p);
+
+
+  
+
+}
+
 int main(void)
 {
   test_init();
@@ -426,4 +444,5 @@ int main(void)
   test_multi_instance();
   test_find_erase_rand(10000, 17);
   printf("Passed all tests!\n");
+  //my_test();
 }

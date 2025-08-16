@@ -29,4 +29,18 @@ int rbtree_erase(rbtree *, node_t *);
 
 int rbtree_to_array(const rbtree *, key_t *, const size_t);
 
+// 추가
+void removeAllNode(rbtree *t, node_t **n);
+void insert_fixup(rbtree *t, node_t *n);
+void left_rotate(rbtree *t, node_t *n);
+void right_rotate(rbtree *t, node_t *n);
+void rbtree_delete_fixup(rbtree *t,node_t *x);
+void rbtree_transplant(rbtree *t, node_t *u, node_t *v);
+node_t *rbtree_mininum(rbtree *t,node_t *n);
+void inorder(const rbtree *t, node_t *node, key_t *arr, size_t* index);
+
 #endif  // _RBTREE_H_
+
+#ifndef SENTINEL
+#define SENTINEL
+#endif
